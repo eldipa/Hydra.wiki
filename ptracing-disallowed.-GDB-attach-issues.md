@@ -5,7 +5,7 @@ Only a process which is a parent of another process can ptrace it for normal use
 In Maverick Meerkat (10.10) Ubuntu introduced a patch to *disallow ptracing* of non-child processes by non-root users - ie. only a process which is a parent of another process can ptrace it for normal users - whilst root can still ptrace every process. Hence why you can use gdb to attach via sudo still.
 
 You can temporarily disable this restriction (and revert to the old behaviour allowing your user to ptrace (gdb) any of their other processes) by doing:
-```
+```shell
 echo 0 | sudo tee /proc/sys/kernel/yama/ptrace_scope
 ```
 
