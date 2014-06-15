@@ -9,3 +9,4 @@
    - Si el contenido es un objeto, se invoca su metodo `render`. La documentacion dice que la firma es `render(box)` pero se invoca sin el argumento (de hecho se asigna al objeto la property *box* (que es un *div*) y luego se le invoca *render*). Al parecer, si no habia un contenido anterior, ni siquiera se invoca ese metodo.
    - Si es otra cosa, su contenido se asigna a la property *html* de un *div*.
  - Al finalizar `content`, se invoca `refresh`. Si el objeto usado en `content` es un *objeto*, el metodo `refresh` invoca `render` por segunda vez. Por alguna razon se ejecuta esto luego de 1 segundo. **Verificar esto**
+ - `refresh` llama dibuja las tabs. **Como interactuan con el contenido del panel?**
