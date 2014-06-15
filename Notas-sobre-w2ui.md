@@ -1,5 +1,8 @@
+## Layout
+
  - Permite cambiar el look and feel. Tiene implementado 2 themes y soporta crear otros. **Como?**
    - https://github.com/vitmalina/w2ui/blob/master/dist/w2ui-dark.css
+   - ver  file w2ui.less 
  - Hay un comentario sobre que solo se soporta layout anidados hasta 2 niveles. Mas niveles trae bugs. **Verificar.**
  - Hacer click en el borde que separa 2 layouts *no* ofrece la posibilidad minimizar/maximizar uno de los layout. Sin embargo: 
 
@@ -14,3 +17,12 @@
  - el panel *main* esta siempre visible.
  - parece que hay un bug, al cambiar de tabs el contenido de una de ellas desaparece: http://w2ui.com/web/demos/#!layout/layout-8 **Verificar esto viendo mas sobre tabs**
  - parece ser que el metodo `render` del objeto *layout* hace un unlock de los paneles forzadamente sin restaurar su estado (locked/unlocked). **Verificar**
+
+
+## Tabs
+
+ - Segun la documentacion, no soporta overflow de tabs. Eso significa que si hay demasiadas pestañas, las ultimas no van a entrar cuando el ancho del container es fijo.
+ - Parece que el contenido de cada tab hay que manejarlo a mano:
+
+   > There is no content with the tab. So, in general, you need 2 divs, one for the tab strip and another one for content. You render w2tabs into first div and catch events that will render content into second div when tab is changed.
+
