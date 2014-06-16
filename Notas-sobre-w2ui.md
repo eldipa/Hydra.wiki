@@ -25,4 +25,5 @@
  - Parece que el contenido de cada tab hay que manejarlo a mano:
 
    > There is no content with the tab. So, in general, you need 2 divs, one for the tab strip and another one for content. You render w2tabs into first div and catch events that will render content into second div when tab is changed.
+   >> Si es asi, los tabs pueden ser implementados con bootstrap directamente. La logica de mantener el contenido de cada tab habria que hacerlo en ambos.
 
