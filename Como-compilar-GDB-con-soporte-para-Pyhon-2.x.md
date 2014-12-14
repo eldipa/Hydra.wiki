@@ -25,6 +25,9 @@ gdb-7.8
  |-- gdb
  |   |-- contrib
  |   |-- data-directory
+ |   |   |-- python
+ |   |   |-- syscalls
+ |   |   \-- system-gdbinit
  |   |-- doc
  |   \-- (otros)
  |-- include
