@@ -34,14 +34,14 @@ Veamos el metodo _unlink_
 ```javascript
 un_panel.unlink = function () {
   if (!this.$out_of_dom) {
-     this.$out_of_dom = this.$container.dettach();
+     this.$out_of_dom = this.$container.detach();
   }
 };
 ```
 Dado que en el _render_ "ensuciamos" el _box_ al attacharle cosas, en el _unlink_ tenemos que limpiarlo.
 Aqui es donde se hace util la referencia _$container_.
 
-El uso de _appendTo_ y _dettach_ no es casual. Lo objetos HTML creados (_$container_) pueden tener data  asociada o eventos. Hacer un _remove_ destruiria todo y habria que reconstruirlo. Un _dettach_ solo lo saca del DOM sin borrar nada, lo que lo hace mas rapido.
+El uso de _appendTo_ y _detach_ no es casual. Lo objetos HTML creados (_$container_) pueden tener data  asociada o eventos. Hacer un _remove_ destruiria todo y habria que reconstruirlo. Un _detach_ solo lo saca del DOM sin borrar nada, lo que lo hace mas rapido.
 Otras optimizaciones aplican, si el objeto a ser attachado en el DOM no lo esta, el _appendTo_ es lo attacha simplemente linkeandolo. Pero si ya estaba, _jquery_ tal vez hace copias del objeto! 
 
 Como se puede ver, _unlink_ debe estar pensado para se llamado **multiples** veces tambien.
