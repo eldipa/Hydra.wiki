@@ -7,7 +7,7 @@ Para compilar un GDB apropiado, se debe:
 wget -c http://ftp.gnu.org/gnu/gdb/gdb-7.8.tar.xz
 tar -xf gdb-7.8.tar.xz
 cd gdb-7.8
-./configure --with-python=python2 --disable-tui
+./configure --with-python=python2 --disable-tui --without-guile
 make
 ```
 
