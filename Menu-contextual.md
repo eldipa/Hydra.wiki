@@ -50,4 +50,4 @@ var $code_editor = $(/* .... */);
 $code_editor.data('ctxmenu_controller', menu_description);
 ```
 
-Hecho, ahora cuando se haga click derecho sobre el objeto DOM que referenciado por `$code_editor` el engine de menu contextual tomara la descripcion del menu de su atributo `ctxmenu_controller` y creara el menu on the fly.
+Hecho! Ahora cuando se haga click derecho sobre el objeto DOM referenciado por `$code_editor` el engine de menu contextual tomara la descripcion del menu de su atributo `ctxmenu_controller` y creara el menu on the fly.
