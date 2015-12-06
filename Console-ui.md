@@ -10,3 +10,4 @@ Los metodos sobrecargados son:
  - `console.info`: para mensajes de notificacion.
  - `console.warn`: para warnings y errores en general.
  - `console.error`: para errores mas severos.
+
