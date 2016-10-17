@@ -37,10 +37,10 @@ El formato completo de cada objeto puede encontrarse en la seccion Menu Objects 
 
 Digamos que queremos tener un menu simple para controlar las acciones que se pueden hacer sobre un thread usando el visor de codigo.
 Supongamos que queremos ofrecer algunas opciones como poner un breakpoint en la linea clickeada o hacer que el thread corra hasta que alcanze la linea que fue clickeada.
-Conceptualmente el objeto de la UI CodeView deberia decir que puede hacer describiendose a si misma:
+Conceptualmente el objeto de la UI CodeView deberia decir que puede hacer describiendose a si mismo en funcion de la linea del codigo fuente deseada:
 ```js
-CodeView.prototype.get_display_controller = function () {
- return [{
+CodeView.prototype.get_display_controller = function (line_number) {
+ return [{`
 	header: 'In this line...'
    },
    {
@@ -60,12 +60,27 @@ CodeView.prototype.get_display_controller = function () {
 };
 ```
 
-Ahora supongamoes que tenemos una referencia jquery al objeto DOM de nuestro visor de codigo al cual le queremos agreagar esta descripcion.
-Lo que resta entonces es agregarle al atributo
+Ahora supongamos que tenemos una referencia jquery al objeto DOM de nuestro visor de codigo al cual le queremos agreagar esta descripcion.
+Lo que resta entonces es:
 
 ```js
-var $code_editor = $(/* .... */);
-$code_editor.data('do_objservation', function () { return {target: line_object, context: null }; });
+var code_view_ui = /*...*/
+var $code_view_el = $(/* .... */);
+$code_view_el.data('do_objservation', function (ev, el) { 
+        return {
+              target: code_view_ui, 
+              context: extract_line_number_from(ev)
+              }; 
+});
 ```
 
-Hecho! Ahora cuando se haga click derecho sobre el objeto DOM referenciado por `$code_editor` el engine de menu contextual tomara la descripcion del menu de su atributo `ctxmenu_controller` y creara el menu on the fly.
+Hecho!
+Ahora supongamos que el usuario hace click en una linea de codigo (un `div`) que esta dentro de otro `div` que representa al `code_view_el`:
+ 1) El elemento clickeado, el `div` de la linea de codigo, tiene un `do_observation`? -> No
+ 2) Su container, el `div` del `code_view_el`, tiene un `do_observation`? -> Si
+ 2.1) Efectuar la observacion ejecutando `do_observation(ev, el)` donde `ev` es el evento "click" y `el` es el `div` `code_view_el`.
+ 2.2) De la observacion se extrae el `target` (`code_view_ui`) y el `context` (`extract_line_number_from(ev)`) y se invoca a `get_display_controller` para construir el `subctxmenu`.
+ 3) El container del anterior `div`, tiene un `do_observation`? -> No
+ 4) [...] se continua asi hasta haber alcanzado el top de la pagina web.
+
+Luego, con todos los `subctxmenu` creados se arma el menu contextual.
