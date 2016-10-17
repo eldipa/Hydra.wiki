@@ -40,7 +40,7 @@ Supongamos que queremos ofrecer algunas opciones como poner un breakpoint en la 
 Conceptualmente el objeto de la UI CodeView deberia decir que puede hacer describiendose a si mismo en funcion de la linea del codigo fuente deseada:
 ```js
 CodeView.prototype.get_display_controller = function (line_number) {
- return [{`
+ return [{
 	header: 'In this line...'
    },
    {
