@@ -4,6 +4,8 @@ Un menu contextual permite manipular al objeto sobre el cual se le esta haciendo
 Hay varias libs que se usan en el proyecto y muchas de ellas ofrecen algun grado de "menu contextual" pero el problema radica justamente en la diversidad de menues ofrecidos por las libs.
 Por ello se opto por usar una lib especifica, simple, que le de soporte al resto de la UI.
 
+Los detalles pueden verse en el codigo `external/ctxmenu.js`
+
 # Captura del evento
 
 En nuestra implementacion, ante un click
@@ -13,7 +15,7 @@ En nuestra implementacion, ante un click
 
 De esta manera se construye una lista ordenada de objetos que soportan el atributo `do_observation`. Para cada uno de ellos se llama a su respectivo `do_observation` para transformar esta lista de elementos del DOM en una lista de `Observation`s. Luego se crea a partir de cada `Observation` una descripcion parcial del menu `subctxmenu`.
 
-Es esta lista de objetos `subctxmenu`s que describen al menu contextual final 
+Es esta lista de objetos `subctxmenu``s que describen al menu contextual final 
 
 ## El objeto `do_observation`
 
