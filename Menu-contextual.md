@@ -78,14 +78,9 @@ Hecho!
 Ahora supongamos que el usuario hace click en una linea de codigo (un `div`) que esta dentro de otro `div` que representa al `code_view_el`:
  1. El elemento clickeado, el `div` de la linea de codigo, tiene un `do_observation`? -> No
  2. Su container, el `div` del `code_view_el`, tiene un `do_observation`? -> Si
-   2.1. Efectuar la observacion ejecutando `do_observation(ev, el)` donde `ev` es el evento "click" y `el` es el `div` `code_view_el`.
-   2.2. De la observacion se extrae el `target` (`code_view_ui`) y el `context` (`extract_line_number_from(ev)`) y se invoca a `get_display_controller` para construir el `subctxmenu`.
+    2.1. Efectuar la observacion ejecutando `do_observation(ev, el)` donde `ev` es el evento "click" y `el` es el `div` `code_view_el`.
+    2.2. De la observacion se extrae el `target` (`code_view_ui`) y el `context` (`extract_line_number_from(ev)`) y se invoca a `get_display_controller` para construir el `subctxmenu`.
  3. El container del anterior `div`, tiene un `do_observation`? -> No
  4. [...] se continua asi hasta haber alcanzado el top de la pagina web.
 
 Luego, con todos los `subctxmenu` creados se arma el menu contextual.
-
-1. a
-1. b
-1. 1. bb
-1. c
