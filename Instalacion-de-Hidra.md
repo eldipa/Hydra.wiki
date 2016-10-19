@@ -3,6 +3,7 @@
 1. Python 2.7
 1. GDB 7.11 (las versiones 7.8 al 7.10 deberia funcionar tambien) con soporte para Python 2.x
 1. signalfd: pip install signalfd 
+1. psutil: pip install psutil
 1. python-ptrace >= 0.8.1: pip install python-ptrace
 
 # Configuracion
