@@ -1,3 +1,10 @@
+## Ejemplos
+
+Para ver los ejemplos de los distintos objetos que hay en la UI hay que modificar al main.js descomentando la linea layout_examples.init_short_examples() y comentando el resto del codigo.
+Es grotesco pero es una manera simple de ver los ejemplos en la practica.
+
+Al cargar la ui se mostrara un ejemplo a la vez. Haciendo click derecho se puede elegir de ver el ejemplo siguiente o el anterior.
+
 ## Panel, render y unlink
 
 Para poder dibujar algo en la pantalla hay que modificar el DOM. Si bien es facil hacer algo, se vuelve bastante complejo a medida que hay mas cosas por dibujar.
